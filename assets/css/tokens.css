@@ -1,0 +1,103 @@
+/* ==========================================================================
+   BIGBASH DESIGN TOKENS — Milestone 03 (PROPOSED, awaiting PM approval)
+   Status: NOT linked from index.html yet. No visual change until approved.
+   Direction: Neo-Indian Luxury. Source of truth: docs/DESIGN_SYSTEM.md
+   ========================================================================== */
+:root {
+  /* ---- Brand palette: exact approved values ---- */
+  --color-obsidian: #101014;
+  --color-plum:     #4B174E;
+  --color-gold:     #D5AC65;
+  --color-terracotta:#A94B36;
+  --color-ivory:    #F0E7D8;
+
+  /* ---- Derived neutrals (NEED APPROVAL; not in approved palette) ---- */
+  --color-ivory-muted: #B1ABA1;   /* ivory 72% over obsidian; 8.3:1 on obsidian */
+  --color-surface-1:   #17171C;   /* obsidian lifted, for cards on obsidian */
+  --color-surface-2:   #1F1F26;   /* raised panels, form fields */
+  --color-line:        rgba(213,172,101,.22); /* gold hairline */
+  --color-line-strong: rgba(213,172,101,.45);
+  --color-overlay:     rgba(16,16,20,.62);    /* image scrim */
+  --color-logo-navy:   #1C1F28;   /* logo-specific derived navy (background of the official logo). APPROVED by PM 2026-12-05 */
+
+  /* ---- Semantic roles (use these in components, not raw palette) ---- */
+  --bg-page:        var(--color-obsidian);
+  --bg-section-alt: var(--color-surface-1);
+  --bg-feature:     var(--color-plum);      /* booking / highlight bands */
+  --bg-light:       var(--color-ivory);     /* optional light sections */
+  --text-primary:   var(--color-ivory);
+  --text-secondary: var(--color-ivory-muted);
+  --text-on-light:  var(--color-obsidian);
+  --accent:         var(--color-gold);      /* text-safe accent on dark */
+  --accent-warm:    var(--color-terracotta);/* fills/large accents only */
+  --focus-ring:     var(--color-gold);
+  --error:          #E0735C;                /* DERIVED; needs approval; 5.9:1 on obsidian */
+
+  /* ---- Typography ---- */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans:  "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);  /* 40-72px h1 */
+  --fs-h2:      clamp(2rem, 1.4rem + 2.2vw, 3.5rem);    /* 32-56px */
+  --fs-h3:      clamp(1.375rem, 1.2rem + .7vw, 1.75rem);/* 22-28px */
+  --fs-lead:    clamp(1.0625rem, 1rem + .3vw, 1.25rem); /* 17-20px */
+  --fs-body:    1rem;       /* 16px  (floor 15px) */
+  --fs-label:   .9375rem;   /* 15px  form labels  (floor 14px) */
+  --fs-small:   .8125rem;   /* 13px  supporting   (floor 12px) */
+  --fs-eyebrow: .75rem;     /* 12px  uppercase, tracked (absolute floor) */
+  --lh-tight: 1.12; --lh-heading: 1.2; --lh-body: 1.65;
+  --ls-eyebrow: .16em; --ls-button: .02em;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: .25rem; --space-2: .5rem;  --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem;   --space-7: 3rem;   --space-8: 4rem;
+  --space-9: 6rem;   --space-10: 8rem;
+  --section-pad: clamp(4.5rem, 3rem + 5vw, 7rem);   /* 72-112px */
+
+  /* ---- Containers ---- */
+  --container-narrow: 760px;
+  --container:        1180px;
+  --container-wide:   1320px;
+  --gutter: 20px;           /* raised at breakpoints below */
+
+  /* ---- Radius ---- */
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 16px; --radius-pill: 999px;
+
+  /* ---- Shadows (no coloured glows) ---- */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.35);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.35);
+  --shadow-lg: 0 20px 48px rgba(0,0,0,.45);
+
+  /* ---- Glass (use sparingly: header, ribbon only) ---- */
+  --glass-bg: rgba(16,16,20,.62);
+  --glass-blur: 14px;
+  --glass-border: 1px solid var(--color-line);
+
+  /* ---- Components ---- */
+  --btn-height: 48px; --btn-pad-x: 1.5rem; --btn-radius: var(--radius-pill);
+  --btn-font: var(--fs-label);
+  --card-radius: var(--radius-lg); --card-pad: var(--space-6);
+  --card-border: 1px solid var(--color-line);
+  --field-height: 48px; --field-radius: var(--radius-md);
+  --field-border: 1px solid var(--color-line-strong);
+  --nav-height: 80px; --nav-height-mobile: 68px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --dur-fast: 150ms; --dur: 300ms; --dur-slow: 600ms;
+
+  /* ---- Layers ---- */
+  --z-header: 50; --z-float: 60; --z-modal: 100;
+}
+
+/* Breakpoints (mobile-first, min-width). CSS vars can't be used in media
+   queries, so these values are the spec:
+   --bp-sm 480px | --bp-md 768px | --bp-lg 1024px | --bp-xl 1280px */
+@media (min-width: 480px)  { :root { --gutter: 24px; } }
+@media (min-width: 768px)  { :root { --gutter: 36px; } }
+@media (min-width: 1024px) { :root { --gutter: 56px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}
