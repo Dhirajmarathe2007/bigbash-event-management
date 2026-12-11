@@ -3,7 +3,7 @@
 **Celebrations Rooted in Tradition. Experiences Designed for Today.**
 
 A premium, responsive website for Bigbash Event Management & Production House, based in Chhatrapati Sambhajinagar, Maharashtra, India.
-
+Live Demo:- https://dhirajmarathe2007.github.io/bigbash-event-management/
 ## About the Project
 
 The Bigbash website is designed to showcase event management services, present event imagery, introduce the business, and make it easy for potential clients to enquire about their celebrations.
